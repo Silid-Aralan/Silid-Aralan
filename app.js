@@ -1,15 +1,7 @@
 "use strict";
 
-
-
-
-
-
-
-
 const API = "classroom_api.php";
 const HOME = "index.html";
-
 
 async function api(action, body) {
   let res;
@@ -48,12 +40,7 @@ async function api(action, body) {
   return data;
 }
 
-
-
-
-
 const DEFAULT_THEME = "light";
-
 
 const THEMES = [
   { id: "light",   label: "Light",       icon: "\u2600\uFE0E", bg: "#f2f4fa", dot: "#2b2f77" },
@@ -64,13 +51,11 @@ const THEMES = [
   { id: "star",    label: "Starry Night", icon: "\u2726\uFE0E", bg: "#0a0d33", dot: "#ffd666" }
 ];
 
-
 function currentTheme() {
   const t = document.documentElement.dataset.theme;
 
   return THEMES.some(x => x.id === t) ? t : "light";
 }
-
 
 function nextTheme() {
   const id = currentTheme() === "light" ? "dark" : "light";
@@ -78,11 +63,9 @@ function nextTheme() {
   return THEMES.find(x => x.id === id);
 }
 
-
 function nextPlain() {
   return THEMES.find(x => x.id === (currentTheme() === "dark" ? "light" : "dark"));
 }
-
 
 function applyTheme(t, persist = true) {
   if (!THEMES.some(x => x.id === t)) t = "light";
@@ -98,7 +81,6 @@ function applyTheme(t, persist = true) {
   return t;
 }
 
-
 (function () {
   let t = DEFAULT_THEME;
 
@@ -109,9 +91,7 @@ function applyTheme(t, persist = true) {
   applyTheme(t, false);
 })();
 
-
 let onThemeSynced = null;
-
 
 function syncAccountTheme(user) {
   const saved = user && THEMES.some(x => x.id === user.theme) ? user.theme : DEFAULT_THEME;
@@ -120,7 +100,6 @@ function syncAccountTheme(user) {
 
   if (onThemeSynced) onThemeSynced();
 }
-
 
 function resetTheme() {
   try {
@@ -132,23 +111,13 @@ function resetTheme() {
   if (onThemeSynced) onThemeSynced();
 }
 
-
 function saveThemeToAccount(t) {
   api("save_theme", { theme: t }).catch(e => console.error("Theme not saved:", e.message));
 }
 
-
-
-
-
-
 function startApp() {
 
-
-
-
 const COLORS = ["#2b2f77", "#1d7a6e", "#c2410c", "#7c3aed", "#0e7490", "#b45309"];
-
 
 function fail(e) {
   if (e && e.status === 401) {
@@ -159,12 +128,7 @@ function fail(e) {
   alert((e && e.message) || "Something went wrong. Try again.");
 }
 
-
-
-
-
 const $ = s => document.querySelector(s);
-
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({
   "&": "&amp;",
@@ -173,9 +137,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({
   '"': "&quot;",
   "'": "&#39;"
 }[c]));
-
-
-
 
 const ALLOWED_TAGS = ["B", "STRONG", "I", "EM", "U", "UL", "OL", "LI", "BR", "P", "DIV", "A"];
 
@@ -226,7 +187,6 @@ function postHtml(text) {
     : esc(t).replace(/\n/g, "<br>");
 }
 
-
 const FILE_MAX_COUNT = 5;
 const FILE_MAX_MB = 10;
 const FILE_TYPES = [
@@ -236,9 +196,7 @@ const FILE_TYPES = [
 ];
 const IMAGE_TYPES = ["png", "jpg", "jpeg", "gif", "webp"];
 
-
 const fileExt = name => String(name).includes(".") ? String(name).split(".").pop().toLowerCase() : "";
-
 
 function fmtSize(n) {
   if (n == null) return "";
@@ -247,7 +205,6 @@ function fmtSize(n) {
 
   return (n / 1048576).toFixed(1) + " MB";
 }
-
 
 function fileGlyph(name) {
   const e = fileExt(name);
@@ -260,7 +217,6 @@ function fileGlyph(name) {
 
   return "\u{1F4C4}\uFE0E";
 }
-
 
 const AV_COLORS = ["#d93025", "#e8710a", "#188038", "#1a73e8", "#9334e6", "#c2185b", "#00897b", "#5d4037", "#3949ab"];
 function avColor(name) {
@@ -293,7 +249,6 @@ document.addEventListener("error", e => {
   p.style.color = "#fff";
   p.textContent = p.dataset.letter;
 }, true);
-
 
 const LINK_LABEL = { drive: "Google Drive", youtube: "YouTube", link: "Link" };
 const LINK_GLYPH = { drive: "\u25B2", youtube: "\u25B6\uFE0E", link: "\u{1F517}\uFE0E" };
@@ -363,20 +318,16 @@ function filesHtml(files) {
   `;
 }
 
-
 const pending = c => c.work.filter(w => !w.done).length;
-
 
 function fmt(iso) {
   const d = new Date(iso);
   const t = new Date();
 
-
   const days = Math.round(
     (new Date(d.getFullYear(), d.getMonth(), d.getDate()) -
       new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5
   );
-
 
   const day = days === 0 ? "Today"
     : days === 1 ? "Tomorrow"
@@ -386,13 +337,11 @@ function fmt(iso) {
         day: "numeric"
       });
 
-
   return day + ", " + d.toLocaleTimeString([], {
     hour: "numeric",
     minute: "2-digit"
   });
 }
-
 
 const dueText = w => w.due ? "Due " + fmt(w.due) : "No due date";
 
@@ -435,15 +384,10 @@ function studentYourWork(c, w) {
     </div>`;
 }
 
-
-
-
-
 try {
   localStorage.removeItem("silid-aralan-v2");
   localStorage.removeItem("silid-prefs-v1");
 } catch (e) {}
-
 
 async function refresh() {
   try {
@@ -470,10 +414,6 @@ async function refresh() {
   render();
 }
 
-
-
-
-
 const PREF_DEFAULTS = {
   email: true,
   c_posts: true,
@@ -485,7 +425,6 @@ const PREF_DEFAULTS = {
   t_due: true,
   cls: {}
 };
-
 
 const PREF_GROUPS = [
   [
@@ -507,17 +446,11 @@ const PREF_GROUPS = [
   ]
 ];
 
-
 function savePrefs() {
   api("save_prefs", { prefs: state.prefs }).catch(fail);
 }
 
-
-
-
-
 const now = new Date();
-
 
 const state = {
   classes: [],
@@ -545,29 +478,19 @@ const state = {
   }
 };
 
-
 const current = () => state.classes.find(c => c.id === state.id);
-
 
 const active = () => state.classes.filter(c => !c.archived);
 
-
 const visible = () => active().filter(c => !c.hidden);
-
 
 const ordered = () => [...visible()].sort(
   (a, b) => !!b.pinned - !!a.pinned
 );
 
-
 const DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
 
-
 const PIN = '<svg class="pinico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2h-4v6l-1 1-1-1v-6H7v-2l3-3-1-6z"/></svg>';
-
-
-
-
 
 function getRoute() {
   return {
@@ -578,21 +501,17 @@ function getRoute() {
   };
 }
 
-
 function navigateTo(view, id = null, tab = "stream") {
   state.view = view;
   state.id = id;
   state.tab = tab;
 
-
   try {
     history.pushState(getRoute(), "", location.href);
   } catch (e) {}
 
-
   render();
 }
-
 
 function restoreRoute(route) {
   if (!route || !route.silidAralan) {
@@ -605,11 +524,9 @@ function restoreRoute(route) {
     state.tab = route.tab || "stream";
   }
 
-
   clearSearch();
   render();
 }
-
 
 try {
   if (!history.state || !history.state.silidAralan) {
@@ -617,48 +534,33 @@ try {
   }
 } catch (e) {}
 
-
 window.addEventListener("popstate", e => {
   restoreRoute(e.state);
 });
-
-
-
-
 
 function clearSearch() {
   state.q = "";
   $("#q").value = "";
 }
 
-
 function setTheme(t, persist = true) {
   t = applyTheme(t, persist);
 
   if (persist) saveThemeToAccount(t);
 
-
   const b = $("#themeBtn");
   const next = nextPlain();
 
-
   b.hidden = !["light", "dark"].includes(currentTheme());
 
-
   b.textContent = next.icon;
-
 
   b.setAttribute("aria-label", `Switch to ${next.label} theme`);
 }
 
-
-
-
-
 function sideHtml() {
   const v = (view, label) =>
     `<button data-view="${view}" class="${state.view === view ? "active" : ""}">${label}</button>`;
-
 
   const item = k => `
     <li>
@@ -673,7 +575,6 @@ function sideHtml() {
     </li>
   `;
 
-
   const all = ordered();
   const pinnedAll = all.filter(k => k.pinned);
   const unpinned = all.filter(k => !k.pinned);
@@ -684,13 +585,11 @@ function sideHtml() {
   const teaching = unpinned.filter(k => k.teacher === "You").map(item).join("");
   const enrolled = unpinned.filter(k => k.teacher !== "You").map(item).join("");
 
-
   const group = (key, label, open, body) =>
     `<button class="grp" data-toggle="${key}" aria-expanded="${open}">
       <span>${label}</span>
       <span aria-hidden="true">${open ? "\u25B4" : "\u25BE"}</span>
     </button>` + (open ? body : "");
-
 
   return v("home", "Home") +
     v("calendar", "Calendar") +
@@ -711,13 +610,8 @@ function sideHtml() {
     v("settings", "Settings");
 }
 
-
-
-
-
 function dueSoonPanel() {
   const limit = Date.now() + 7 * 864e5;
-
 
   const rows = active()
     .filter(c => c.teacher !== "You")
@@ -726,20 +620,16 @@ function dueSoonPanel() {
     .sort((a, b) => new Date(a.w.due) - new Date(b.w.due))
     .slice(0, 5);
 
-
   const open = state.soonOpen;
-
 
   return `
     <section class="panel">
       <div class="soon-head">
         <h2>Due soon</h2>
 
-
         <button class="ghost" data-view="todo">
           View To-do
         </button>
-
 
         <button class="icon" data-toggle="soon"
           aria-expanded="${open}"
@@ -747,7 +637,6 @@ function dueSoonPanel() {
           ${open ? "\u2212" : "+"}
         </button>
       </div>
-
 
       ${open ? (
         rows.length
@@ -766,7 +655,6 @@ function dueSoonPanel() {
     </section>
   `;
 }
-
 
 function recentlyDuePanel() {
   const open = state.soonOpen;
@@ -818,20 +706,16 @@ function recentlyDuePanel() {
   `;
 }
 
-
 const TEACH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4zM2 18h20M9 14l-1 4M15 14l1 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ENROLL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5zM6 11.5V16c3 2.5 9 2.5 12 0v-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-
 function classCard(c) {
   const n = pending(c);
-
 
   return `
     <div class="cw">
       <button class="card spine" style="--c:${COLORS[c.color]}" data-open="${c.id}">
         <h2>${esc(c.name)}</h2>
-
 
         <span class="sticker">
           <span>${esc(c.teacher)}<br>${esc(c.section)}</span>
@@ -839,13 +723,11 @@ function classCard(c) {
         </span>
       </button>
 
-
       <button class="pin" data-pin="${c.id}"
         aria-pressed="${!!c.pinned}"
         aria-label="${c.pinned ? "Unpin" : "Pin"} ${esc(c.name)}">
         ${PIN}
       </button>
-
 
       <button class="pin kebab" data-kebab="${c.id}"
         aria-label="Options for ${esc(c.name)}"
@@ -856,10 +738,8 @@ function classCard(c) {
   `;
 }
 
-
 function homeView() {
   const list = ordered();
-
 
   if (!state.loaded) {
     return `
@@ -867,7 +747,6 @@ function homeView() {
       <p class="muted">Loading your classes...</p>
     `;
   }
-
 
   if (!list.length) {
     return `
@@ -880,7 +759,6 @@ function homeView() {
       </div>
     `;
   }
-
 
   const teachingList = list.filter(c => c.teacher === "You");
   const enrolledList = list.filter(c => c.teacher !== "You");
@@ -906,13 +784,11 @@ function homeView() {
   const pinned = shown.filter(c => c.pinned);
   const rest = shown.filter(c => !c.pinned);
 
-
   const add = `
     <button class="ghost" data-addclass="1" aria-haspopup="menu">
       + Add class
     </button>
   `;
-
 
   const section = (title, items, extra, empty) => `
     <section class="panel">
@@ -921,14 +797,12 @@ function homeView() {
         ${extra || ""}
       </div>
 
-
       ${items.length
         ? `<div class="grid">${items.map(classCard).join("")}</div>`
         : `<p class="muted">${empty}</p>`
       }
     </section>
   `;
-
 
   const showTeaching = hasBoth
     ? state.homeRole === "teaching"
@@ -942,10 +816,6 @@ function homeView() {
     section("Classes", rest, add, "All your classes are pinned above.");
 }
 
-
-
-
-
 function workRow(w, i, c, showClass) {
   return `
     <li class="${w.done ? "done" : ""}">
@@ -953,7 +823,6 @@ function workRow(w, i, c, showClass) {
         <input type="checkbox" data-done="${i}" data-cid="${c.id}" ${w.done ? "checked" : ""}>
         <span>${esc(w.title)}</span>
       </label>
-
 
       <small>
         ${showClass ? esc(c.name) + ", " : ""}
@@ -963,12 +832,7 @@ function workRow(w, i, c, showClass) {
   `;
 }
 
-
-
-
-
 const MEET_REACTIONS = ["👍", "❤️", "😂", "😮", "🎉", "👎"];
-
 
 function postReactionBar(post, postIndex) {
   const reactions = post.reactions || {};
@@ -1028,16 +892,13 @@ function postReactionBar(post, postIndex) {
   `;
 }
 
-
 function commentSection(post, postIndex) {
   if (!Array.isArray(post.comments)) {
     post.comments = [];
   }
 
-
   const comments = post.comments.map((comment, commentIndex) => {
     const reactions = comment.reactions || {};
-
 
     const reactionButtons = Object.entries(reactions)
       .filter(([emoji, users]) =>
@@ -1059,38 +920,29 @@ function commentSection(post, postIndex) {
         </button>
       `).join("");
 
-
     return `
       <div class="comment-item">
-
 
         <!-- Comment profile icon -->
         ${avatarHtml(comment.who === "You" ? ((state.user && state.user.name) || "You") : (comment.who || "U"), avatarUrlFor(current(), comment.who), "comment-avatar")}
 
-
         <div class="comment-content">
-
 
           <!-- Comment message -->
           <div class="comment-bubble">
 
-
             <div class="comment-header">
-
 
               <div class="comment-author">
                 <strong>${esc(comment.who || "Student")}</strong>
-
 
                 <small>
                   ${fmt(comment.time)}${comment.edited ? " · edited" : ""}
                 </small>
               </div>
 
-
               ${comment.who === "You" ? `
                 <div class="comment-menu-wrap">
-
 
                   <button
                     type="button"
@@ -1103,7 +955,6 @@ function commentSection(post, postIndex) {
                   >
                     ${DOTS}
                   </button>
-
 
                   <div
                     class="comment-menu"
@@ -1120,7 +971,6 @@ function commentSection(post, postIndex) {
                       Edit
                     </button>
 
-
                     <button
                       type="button"
                       class="delete-option"
@@ -1132,21 +982,16 @@ function commentSection(post, postIndex) {
                     </button>
                   </div>
 
-
                 </div>
               ` : ""}
 
-
             </div>
-
 
             <p>${esc(comment.text)}</p>
           </div>
 
-
           <!-- Comment reaction controls -->
           <div class="comment-actions">
-
 
             <button
               type="button"
@@ -1157,7 +1002,6 @@ function commentSection(post, postIndex) {
             >
               React
             </button>
-
 
             <!-- Google Meet-style emoji picker -->
             <div
@@ -1178,10 +1022,8 @@ function commentSection(post, postIndex) {
               `).join("")}
             </div>
 
-
             <!-- Selected reactions and their counts -->
             ${reactionButtons}
-
 
           </div>
         </div>
@@ -1189,16 +1031,13 @@ function commentSection(post, postIndex) {
     `;
   }).join("");
 
-
   return `
     <div class="post-comments">
-
 
       <div class="comments-heading">
         <strong>Comments</strong>
         <span>${post.comments.length}</span>
       </div>
-
 
       <!-- Existing comments -->
       <div class="comments-list">
@@ -1209,13 +1048,10 @@ function commentSection(post, postIndex) {
         `}
       </div>
 
-
       <!-- Add a new comment -->
       <div class="comment-input-area">
 
-
         ${avatarHtml((state.user && state.user.name) || "You", state.user && state.user.avatar, "comment-avatar you-avatar")}
-
 
         <textarea
           rows="1"
@@ -1223,7 +1059,6 @@ function commentSection(post, postIndex) {
           placeholder="Write a comment..."
           aria-label="Write a comment"
         ></textarea>
-
 
         <button
           type="button"
@@ -1234,15 +1069,10 @@ function commentSection(post, postIndex) {
           ➤
         </button>
 
-
       </div>
     </div>
   `;
 }
-
-
-
-
 
 const CW_ICON = {
   assignment: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
@@ -1260,16 +1090,13 @@ const CW_LABEL = {
   material: "Material"
 };
 
-
 function classView(c) {
   const isCreator = c.teacher === "You";
 
   const names = { stream: "Stream", classwork: "Classwork", people: "People" };
   names.grades = "Grades";
 
-
   let body = "";
-
 
   if (state.tab === "stream") {
     const announcements = c.canPost === false ? "" : `
@@ -1380,7 +1207,6 @@ function classView(c) {
     }
 
   } else if (state.tab === "classwork") {
-
 
     const mine = c.teacher === "You";
     const topics = c.topics || [];
@@ -1514,7 +1340,6 @@ function classView(c) {
            </div>`
     );
 
-
   } else if (state.tab === "grades" && isCreator) {
     body = gradebookHtml(c);
 
@@ -1557,7 +1382,6 @@ function classView(c) {
     `;
   }
 
-
   const schedule = [c.day, c.time].filter(Boolean).join(" ");
 
   const details = [c.subject, c.levels, c.room ? "Room " + c.room : "", schedule]
@@ -1568,30 +1392,24 @@ function classView(c) {
   return `
     <div class="hero spine" style="--c:${COLORS[c.color]}">
 
-
       <h1>${esc(c.name)}</h1>
-
 
       <p>${esc(c.section)}, ${esc(c.teacher)}</p>
 
       ${details ? `<p>${details}</p>` : ""}
 
-
       <p>
         Class code: <b>${esc(c.code)}</b>
       </p>
-
 
       <div class="acts">
         <button class="ghost" data-pin="${c.id}">
           ${c.pinned ? "Unpin class" : "Pin class"}
         </button>
 
-
         <button class="ghost" data-archive="${c.id}">
           Archive class
         </button>
-
 
         <button class="icon kebab" data-kebab="${c.id}"
           aria-label="Class options" aria-haspopup="menu">
@@ -1599,7 +1417,6 @@ function classView(c) {
         </button>
       </div>
     </div>
-
 
     <div class="tabs">
       ${Object.keys(names).map(t => `
@@ -1609,24 +1426,17 @@ function classView(c) {
       `).join("")}
     </div>
 
-
     ${body}
   `;
 }
 
-
-
-
-
 function todoView() {
   const key = t => t.w.due ? +new Date(t.w.due) : Infinity;
-
 
   const all = active()
     .filter(c => c.teacher !== "You")
     .flatMap(c => c.work.map((w, i) => ({ w, i, c })))
     .sort((a, b) => key(a) - key(b));
-
 
   const rows = a => `
     <ul class="work">
@@ -1634,10 +1444,8 @@ function todoView() {
     </ul>
   `;
 
-
   const todo = all.filter(t => !t.w.done);
   const done = all.filter(t => t.w.done);
-
 
   return `
     <h1>To-do</h1>
@@ -1652,31 +1460,22 @@ function todoView() {
   `;
 }
 
-
-
-
-
 function reviewView() {
   const mine = active().filter(c => c.teacher === "You");
-
 
   if (state.reviewClass !== "all" && !mine.some(c => String(c.id) === state.reviewClass)) {
     state.reviewClass = "all";
   }
 
-
   const picked = state.reviewClass === "all"
     ? mine
     : mine.filter(c => String(c.id) === state.reviewClass);
-
 
   const all = picked
     .flatMap(c => c.work.map(w => ({ w, c })))
     .sort((a, b) => new Date(b.w.posted || 0) - new Date(a.w.posted || 0));
 
-
   const n = x => x.w.toReview || 0;
-
 
   const reviewed = all.filter(x => x.w.reviewed);
   const open = all.filter(x => !x.w.reviewed);
@@ -1688,7 +1487,6 @@ function reviewView() {
 
   const reviewList = all.filter(x => toReview.includes(x) || newNoDue.includes(x));
 
-
   const posted = iso => {
     if (!iso) return "";
     const days = Math.round(
@@ -1697,7 +1495,6 @@ function reviewView() {
     return days <= 0 ? "Today" : days === 1 ? "Yesterday"
       : new Date(iso).toLocaleDateString([], { month: "short", day: "numeric" });
   };
-
 
   const row = x => `
     <li class="rv-row">
@@ -1717,7 +1514,6 @@ function reviewView() {
     </li>
   `;
 
-
   const rvSection = (title, items) => {
     const open = !state.rvClosed[title];
 
@@ -1733,16 +1529,13 @@ function reviewView() {
     `;
   };
 
-
   const rvBoxed = (title, items, extra = "") =>
     `<div class="rv-box ${extra}">${rvSection(title, items)}</div>`;
-
 
   const group = list => {
     const nodue = list.filter(x => !x.w.due);
     const dated = list.filter(x => x.w.due)
       .sort((a, b) => new Date(a.w.due) - new Date(b.w.due));
-
 
     const byDay = {};
     dated.forEach(x => {
@@ -1750,17 +1543,13 @@ function reviewView() {
       (byDay[k] = byDay[k] || []).push(x);
     });
 
-
     const sec = (title, items) => rvSection(title, items);
-
 
     return (nodue.length ? rvBoxed("No due date", nodue) : "") +
       Object.entries(byDay).map(([k, v]) => sec(k, v)).join("");
   };
 
-
   const isReview = state.reviewTab === "review";
-  
 
   const select = `
     <select class="rv-select" id="reviewClass" aria-label="Filter by class">
@@ -1768,7 +1557,6 @@ function reviewView() {
       ${mine.map(c => `<option value="${c.id}"${String(c.id) === state.reviewClass ? " selected" : ""}>${esc(c.name)}</option>`).join("")}
     </select>
   `;
-
 
   return `
     <h1>${isReview ? "To review" : "Reviewed"}</h1>
@@ -1791,10 +1579,6 @@ function reviewView() {
     </div>
   `;
 }
-
-
-
-
 
 function assignmentDetailView() {
   const cls = current();
@@ -1869,11 +1653,6 @@ function assignmentDetailView() {
     </div>`;
 }
 
-
-
-
-
-
 function studentGradesHtml(c) {
   const items = (c.work || []).filter(w => (w.type || "assignment") !== "material")
     .sort((a, b) => new Date(b.posted || 0) - new Date(a.posted || 0));
@@ -1914,7 +1693,6 @@ function studentGradesHtml(c) {
       <ul class="sg-list">${rows}</ul>
     </div>`;
 }
-
 
 function gradebookHtml(c) {
   if (!state.gb || state.gb.id !== c.id) {
@@ -2100,7 +1878,6 @@ document.addEventListener("click", e => {
   }
 });
 
-
 function studentListStatus(w) {
   const status = studentSubmissionStatus(w);
   const good = w.submissionStatus === "returned" || status === "Turned in";
@@ -2244,13 +2021,9 @@ document.addEventListener("click", e => {
   else if (b.dataset.pcSend !== undefined) cwPostComment("pc");
 });
 
-
-
 const WS_LABEL = { assigned: "Assigned", turned_in: "Turned in", returned: "Returned" };
 
-
 const wsInitials = s => esc(s.initials || (s.name || "?").slice(0, 2).toUpperCase());
-
 
 function wsSyncCounts(w) {
   const list = state.ws.students;
@@ -2259,7 +2032,6 @@ function wsSyncCounts(w) {
   w.assigned = list.filter(s => s.status === "assigned").length;
   w.graded   = list.filter(s => s.status === "returned").length;
 }
-
 
 function workDetailView() {
   const cls = current();
@@ -2428,8 +2200,6 @@ function workDetailView() {
     </div>`;
 }
 
-
-
 function wsPrivateBlock(s) {
   const pc = (state.ws.pc = state.ws.pc || {})[s.id];
   if (!pc) {
@@ -2517,7 +2287,6 @@ function returnSelectedWork(btn) {
   });
 }
 
-
 document.addEventListener("change", e => {
   const el = e.target;
   const ws = state.ws;
@@ -2570,16 +2339,11 @@ document.addEventListener("change", e => {
   }
 });
 
-
-
-
-
 const GCAL_KEY = "AIzaSyAo0PU1rJcwaBzqcy_LgKWWTffdy_q2uHQ";
 
 const GCAL_ID = "en.philippines#holiday@group.v.calendar.google.com";
 
 const holidayCache = {};
-
 
 function monthHolidays(y, m) {
   const key = `${y}-${m}`;
@@ -2627,15 +2391,12 @@ function monthHolidays(y, m) {
   return entry;
 }
 
-
 function calendarView() {
   const { y, m } = state.cal;
-
 
   const first = new Date(y, m, 1);
   const days = new Date(y, m + 1, 0).getDate();
   const today = new Date();
-
 
   const items = active()
     .flatMap(c => c.work.filter(w => w.due).map(w => ({
@@ -2646,13 +2407,10 @@ function calendarView() {
       x.d.getMonth() === m
     );
 
-
   const holidays = monthHolidays(y, m);
   const pad = n => String(n).padStart(2, "0");
 
-
   let cells = '<div class="day off"></div>'.repeat(first.getDay());
-
 
   for (let d = 1; d <= days; d++) {
     const chips = items
@@ -2669,7 +2427,6 @@ function calendarView() {
         </button>
       `).join("");
 
-
     const date = `${y}-${pad(m + 1)}-${pad(d)}`;
 
     const holidayChips = holidays.list
@@ -2683,12 +2440,10 @@ function calendarView() {
         </div>
       `).join("");
 
-
     const isToday =
       today.getFullYear() === y &&
       today.getMonth() === m &&
       today.getDate() === d;
-
 
     cells += `
       <div class="day ${isToday ? "today" : ""}">
@@ -2699,16 +2454,13 @@ function calendarView() {
     `;
   }
 
-
   return `
     <h1>Calendar</h1>
-
 
     <div class="cal-head">
       <button class="ghost" data-cal="-1" aria-label="Previous month">
         \u2039
       </button>
-
 
       <h2>
         ${first.toLocaleDateString([], {
@@ -2717,17 +2469,14 @@ function calendarView() {
         })}
       </h2>
 
-
       <button class="ghost" data-cal="1" aria-label="Next month">
         \u203A
       </button>
     </div>
 
-
     <div class="cal">
       ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
         .map(n => `<div class="dow">${n}</div>`).join("")}
-
 
       ${cells}
     </div>
@@ -2738,12 +2487,7 @@ function calendarView() {
   `;
 }
 
-
-
-
-
 const canRestore = c => c.teacher === "You" || (!!c.ownArchive && !c.classArchived);
-
 
 function archivedView() {
   const row = (c, attr, label) => `
@@ -2753,7 +2497,6 @@ function archivedView() {
         <small>${esc(c.section)}, ${esc(c.teacher)}</small>
       </span>
 
-
       ${attr === "data-restore" && !canRestore(c) ? "" : `
       <button class="ghost" ${attr}="${c.id}">
         ${label}
@@ -2762,23 +2505,18 @@ function archivedView() {
     </li>
   `;
 
-
   const arch = state.classes.filter(c => c.archived);
   const hid = active().filter(c => c.hidden);
 
-
   return `
     <h1>Archived classes</h1>
-
 
     ${arch.length
       ? `<ul class="work">${arch.map(c => row(c, "data-restore", "Restore")).join("")}</ul>`
       : `<div class="empty">No archived classes. Archive a class from its page to move it here.</div>`
     }
 
-
     <h2>Hidden classes</h2>
-
 
     ${hid.length
       ? `<ul class="work">${hid.map(c => row(c, "data-unhide", "Show")).join("")}</ul>`
@@ -2787,20 +2525,14 @@ function archivedView() {
   `;
 }
 
-
-
-
-
 function settingsView() {
   const theme = currentTheme();
   const cur = THEMES.find(x => x.id === theme);
   const p = state.prefs;
 
-
   const sw = (label, on, attr, off = false) => `
     <label class="opt">
       <span>${label}</span>
-
 
       <span class="switch">
         <input
@@ -2815,14 +2547,12 @@ function settingsView() {
     </label>
   `;
 
-
   const groups = PREF_GROUPS.map(([title, items]) =>
     `<h3>${title}</h3>` +
     items.map(([k, l]) =>
       sw(l, p[k], `data-pref="${k}"`, !p.email)
     ).join("")
   ).join("");
-
 
   const perClass = active().length
     ? active().map(c =>
@@ -2834,14 +2564,11 @@ function settingsView() {
       ).join("")
     : `<p class="muted">You are not in any classes yet.</p>`;
 
-
   return `
     <h1>Settings</h1>
 
-
     <div class="panel">
       <h2>Appearance</h2>
-
 
       <div class="theme-pick">
         <button
@@ -2867,22 +2594,17 @@ function settingsView() {
       </div>
     </div>
 
-
     <div class="panel">
       <h2>Notifications</h2>
-
 
       <h3>Email</h3>
       <p class="muted">Choose which updates reach your inbox.</p>
 
-
       ${sw("Send me email notifications", p.email, 'data-pref="email"')}
-
 
       <div class="${p.email ? "" : "dim"}">
         ${groups}
       </div>
-
 
       <button class="acc" data-toggle="clsn" aria-expanded="${state.clsnOpen}">
         <span>
@@ -2890,27 +2612,20 @@ function settingsView() {
           <small>Turn notifications on or off for each class, by email and on this device.</small>
         </span>
 
-
         <span aria-hidden="true">
           ${state.clsnOpen ? "\u25B4" : "\u25BE"}
         </span>
       </button>
-
 
       ${state.clsnOpen ? perClass : ""}
     </div>
   `;
 }
 
-
-
-
-
 function searchView() {
   const q = state.q;
   const m = s => s.toLowerCase().includes(q);
   const shown = esc($("#q").value.trim());
-
 
   const hit = (c, tab, title, extra) => `
     <li>
@@ -2921,9 +2636,7 @@ function searchView() {
     </li>
   `;
 
-
   const list = active();
-
 
   const sections = [
     [
@@ -2955,10 +2668,8 @@ function searchView() {
     ]
   ].filter(s => s[1].length);
 
-
   return `
     <h1>Search results</h1>
-
 
     ${sections.length
       ? sections.map(s =>
@@ -2978,13 +2689,8 @@ function searchView() {
   `;
 }
 
-
-
-
-
 function render() {
   const c = current();
-
 
   const views = {
     home: homeView,
@@ -2997,9 +2703,7 @@ function render() {
     settings: settingsView
   };
 
-
   $("#side").innerHTML = sideHtml();
-
 
   $("#main").innerHTML = state.q
     ? searchView()
@@ -3007,11 +2711,6 @@ function render() {
       ? classView(c)
       : (views[state.view] || homeView)();
 }
-
-
-
-
-
 
 function attachCardHtml(prev, name, sub, rmAttr, label) {
   return `
@@ -3046,7 +2745,6 @@ function checkAttachLink(kind, raw, existing) {
 const linkPlaceholder = kind => kind === "youtube" ? "Paste a YouTube link"
   : kind === "drive" ? "Paste a Google Drive link" : "Paste a link (https://...)";
 
-
 function drawWorkFiles() {
   const box = $("#workFilesList");
   if (!box) return;
@@ -3055,7 +2753,6 @@ function drawWorkFiles() {
     workFiles.map((f, i) => attachCardHtml(filePrevHtml(f.name), f.name, fileKind(f.name)[0] + " \u00B7 " + fmtSize(f.size), `data-rmworkfile="${i}"`, f.name)).join("") +
     workLinks.map((l, i) => attachCardHtml(linkPrevHtml(l.kind), l.title, LINK_LABEL[l.kind] || "Link", `data-rmworklink="${i}"`, l.title)).join("");
 }
-
 
 function openWorkLinkRow(kind, hint) {
   const row = $("#workLinkRow");
@@ -3093,7 +2790,6 @@ function addWorkLink() {
   closeWorkLinkRow();
   drawWorkFiles();
 }
-
 
 function openWorkModal(type = "assignment", pre = {}) {
   workFiles = [];
@@ -3232,7 +2928,6 @@ function openWorkModal(type = "assignment", pre = {}) {
   $("#wk-title").focus();
 }
 
-
 function openReuseModal() {
   const rows = state.classes
     .filter(k => k.teacher === "You")
@@ -3267,7 +2962,6 @@ function openReuseModal() {
   $("#modal").showModal();
 }
 
-
 function openTopicModal() {
   $("#modal").innerHTML = `
     <form id="mf" class="cc-form" data-kind="topic">
@@ -3291,20 +2985,14 @@ function openTopicModal() {
   $("#tp-name").focus();
 }
 
-
-
-
-
 function openModal(kind) {
   const actions = `
     <p class="err" id="err" role="alert"></p>
-
 
     <div class="row">
       <button type="button" class="ghost" data-close>
         Cancel
       </button>
-
 
       <button class="primary"${kind === "join" ? "" : " disabled"}>
         ${kind === "join" ? "Join class" : "Create"}
@@ -3312,19 +3000,16 @@ function openModal(kind) {
     </div>
   `;
 
-
   $("#modal").innerHTML = kind === "join"
     ? `
       <form id="mf" data-kind="join">
         <h2>Join class</h2>
         <p>Ask your teacher for the class code, then enter it here.</p>
 
-
         <label>
           Class code
           <input name="a" required autocomplete="off">
         </label>
-
 
         ${actions}
       </form>
@@ -3332,7 +3017,6 @@ function openModal(kind) {
     : `
       <form id="mf" class="cc-form" data-kind="create">
         <h2>Create class</h2>
-
 
         <div class="cc-field cc-first">
           <input id="cc-name" name="a" placeholder=" " required
@@ -3342,13 +3026,11 @@ function openModal(kind) {
 
         <p class="cc-required">*Required</p>
 
-
         <div class="cc-field">
           <input id="cc-section" name="b" placeholder=" "
                  maxlength="100" autocomplete="off">
           <label for="cc-section">Section</label>
         </div>
-
 
         <div class="cc-field">
           <input id="cc-levels" name="levels" placeholder=" "
@@ -3356,13 +3038,11 @@ function openModal(kind) {
           <label for="cc-levels">Level(s)</label>
         </div>
 
-
         <div class="cc-field">
           <input id="cc-subject" name="subject" placeholder=" "
                  maxlength="100" autocomplete="off">
           <label for="cc-subject">Subject</label>
         </div>
-
 
         <div class="cc-field">
           <input id="cc-room" name="room" placeholder=" "
@@ -3370,13 +3050,11 @@ function openModal(kind) {
           <label for="cc-room">Room</label>
         </div>
 
-
         <div class="cc-field">
           <input id="cc-day" name="day" placeholder=" "
                  maxlength="60" autocomplete="off">
           <label for="cc-day">Day(s), e.g. Mon, Wed, Fri</label>
         </div>
-
 
         <div class="cc-field">
           <input id="cc-time" name="time" placeholder=" "
@@ -3384,16 +3062,12 @@ function openModal(kind) {
           <label for="cc-time">Time, e.g. 8:00 AM - 9:30 AM</label>
         </div>
 
-
         ${actions}
       </form>
     `;
 
-
   $("#modal").showModal();
 }
-
-
 
 function submissionListHtml(files, canEdit) {
   if (!files.length) return `<p class="muted">Nothing added yet.</p>`;
@@ -3436,7 +3110,6 @@ function openSubmissionModal(classId, workId, opts = {}) {
   if (!$("#modal").open) $("#modal").showModal();
   if (opts.link) { const i = $("#submissionLinkInput"); if (i) i.focus(); }
 }
-
 
 const SUBMIT_CREATE = {
   docs:     { label: "Docs",     url: "https://docs.new",   color: "#4285f4" },
@@ -3547,12 +3220,10 @@ function submissionApply(wrap, promise, okText) {
   }).catch(ex => { err.textContent = ex.message; return false; });
 }
 
-
 let annFiles = [];
 let annLinks = [];
 let workFiles = [];
 let workLinks = [];
-
 
 function openAnnouncement() {
   annFiles = [];
@@ -3644,7 +3315,6 @@ function openAnnouncement() {
   $("#annText").focus();
 }
 
-
 function drawAnnFiles() {
   const box = $("#annFiles");
 
@@ -3658,7 +3328,6 @@ function drawAnnFiles() {
 
   updateAnnPost();
 }
-
 
 function openAnnLinkRow(kind) {
   const row = $("#annLinkRow");
@@ -3690,15 +3359,11 @@ function addAnnLink() {
   drawAnnFiles();
 }
 
-
 function updateAnnPost() {
   const b = $("#annPost");
 
   if (b) b.disabled = !($("#annText").textContent.trim() || annFiles.length || annLinks.length);
 }
-
-
-
 
 function openClassMenu(btn) {
   const c = state.classes.find(x => x.id === +btn.dataset.kebab);
@@ -3706,7 +3371,6 @@ function openClassMenu(btn) {
   const r = btn.getBoundingClientRect();
   const item = (act, label) =>
     `<button role="menuitem" data-cm="${act}" data-id="${c.id}">${label}</button>`;
-
 
   m.innerHTML =
     item("move", "Move") +
@@ -3716,20 +3380,16 @@ function openClassMenu(btn) {
     "<hr>" +
     item("report", "Report abuse");
 
-
   m.hidden = false;
   m.style.top = r.bottom + 4 + "px";
-
 
   m.style.left = Math.max(
     8,
     Math.min(r.right - m.offsetWidth, innerWidth - m.offsetWidth - 8)
   ) + "px";
 
-
   m.querySelector("button").focus();
 }
-
 
 function openReviewMenu(btn) {
   const [cid, wid] = btn.dataset.rvmenu.split(":").map(Number);
@@ -3740,7 +3400,6 @@ function openReviewMenu(btn) {
 
   if (!w) return;
 
-
   m.innerHTML = `
     <button role="menuitem" data-markreviewed="${cid}:${wid}">
       ${w.reviewed ? "Mark as not reviewed" : "Mark as reviewed"}
@@ -3748,20 +3407,16 @@ function openReviewMenu(btn) {
     <button role="menuitem" data-open="${cid}" data-tab="classwork">Open in Classwork</button>
   `;
 
-
   m.hidden = false;
   m.style.top = r.bottom + 4 + "px";
-
 
   m.style.left = Math.max(
     8,
     Math.min(r.right - m.offsetWidth, innerWidth - m.offsetWidth - 8)
   ) + "px";
 
-
   m.querySelector("button").focus();
 }
-
 
 function openWorkMenu(btn) {
   const c = current();
@@ -3781,20 +3436,16 @@ function openWorkMenu(btn) {
     `<button role="menuitem" data-editwork="${w.id}">Edit</button>` +
     `<button role="menuitem" data-delwork="${w.id}">Delete</button>`;
 
-
   m.hidden = false;
   m.style.top = r.bottom + 4 + "px";
-
 
   m.style.left = Math.max(
     8,
     Math.min(r.right - m.offsetWidth, innerWidth - m.offsetWidth - 8)
   ) + "px";
 
-
   m.querySelector("button").focus();
 }
-
 
 function openInstructionsModal(id) {
   const c = current();
@@ -3831,51 +3482,38 @@ function openAddClassMenu(btn) {
   const m = $("#cmenu");
   const r = btn.getBoundingClientRect();
 
-
   m.innerHTML = `
     <button role="menuitem" data-modal="join">Join class</button>
     <button role="menuitem" data-modal="create">Create class</button>
   `;
 
-
   m.hidden = false;
   m.style.top = r.bottom + 4 + "px";
-
 
   m.style.left = Math.max(
     8,
     Math.min(r.right - m.offsetWidth, innerWidth - m.offsetWidth - 8)
   ) + "px";
 
-
   m.querySelector("button").focus();
 }
 
-
-
-
-
 function classAction(act, id) {
   const c = state.classes.find(x => x.id === id);
-
 
   if (act === "hide") {
     api("set_hidden", { class_id: id, hidden: true }).then(() => {
       c.hidden = true;
 
-
       if (state.view === "class" && state.id === id) {
         state.view = "home";
       }
 
-
       render();
     }).catch(fail);
 
-
   } else if (act === "leave") {
     const mine = c.teacher === "You";
-
 
     if (confirm(
       mine
@@ -3885,31 +3523,25 @@ function classAction(act, id) {
       api(mine ? "delete_class" : "unenroll", { class_id: id }).then(() => {
         state.classes = state.classes.filter(x => x.id !== id);
 
-
         if (state.id === id) {
           state.view = "home";
         }
-
 
         render();
       }).catch(fail);
     }
 
-
   } else if (act === "move") {
     const others = ordered().filter(x => x.id !== id);
-
 
     $("#modal").innerHTML = `
       <form id="mf" data-kind="move" data-id="${id}">
         <h2>Move class</h2>
 
-
         <p>
           Choose where ${esc(c.name)} should appear on your home page.
           Pinned classes always stay first.
         </p>
-
 
         <label>
           Place before
@@ -3918,11 +3550,9 @@ function classAction(act, id) {
               <option value="${x.id}">${esc(x.name)}</option>
             `).join("")}
 
-
             <option value="">End of the list</option>
           </select>
         </label>
-
 
         <div class="row">
           <button type="button" class="ghost" data-close>Cancel</button>
@@ -3931,18 +3561,14 @@ function classAction(act, id) {
       </form>
     `;
 
-
     $("#modal").showModal();
-
 
   } else if (act === "report") {
     $("#modal").innerHTML = `
       <form id="mf" data-kind="report" data-id="${id}">
         <h2>Report abuse</h2>
 
-
         <p>Tell us what is wrong in ${esc(c.name)}.</p>
-
 
         <label>
           Reason
@@ -3954,12 +3580,10 @@ function classAction(act, id) {
           </select>
         </label>
 
-
         <label>
           Details (optional)
           <textarea name="b" rows="3"></textarea>
         </label>
-
 
         <div class="row">
           <button type="button" class="ghost" data-close>Cancel</button>
@@ -3968,26 +3592,18 @@ function classAction(act, id) {
       </form>
     `;
 
-
     $("#modal").showModal();
   }
 }
-
 
 document.addEventListener("scroll", () => {
   $("#cmenu").hidden = true;
 }, true);
 
-
-
-
-
 function setupAccountMenu() {
   const avatar = document.querySelector(".avatar");
 
-
   if (!avatar || document.querySelector("#accountMenuWrap")) return;
-
 
   const savedProfile = (() => {
     try {
@@ -3997,7 +3613,6 @@ function setupAccountMenu() {
     }
   })();
 
-
   const accounts = (() => {
     try {
       return JSON.parse(localStorage.getItem("silid-accounts-v1")) || [];
@@ -4005,7 +3620,6 @@ function setupAccountMenu() {
       return [];
     }
   })();
-
 
   if (!accounts.length) {
     accounts.push({
@@ -4015,7 +3629,6 @@ function setupAccountMenu() {
     });
   }
 
-
   let activeIndex = Math.max(
     0,
     Math.min(
@@ -4024,18 +3637,14 @@ function setupAccountMenu() {
     )
   );
 
-
   const wrap = document.createElement("div");
   wrap.id = "accountMenuWrap";
   wrap.className = "menu-wrap account-wrap";
 
-
   avatar.parentNode.insertBefore(wrap, avatar);
   wrap.appendChild(avatar);
 
-
   const button = document.createElement("button");
-
 
   button.type = "button";
   button.className = avatar.className;
@@ -4045,27 +3654,20 @@ function setupAccountMenu() {
   button.setAttribute("aria-haspopup", "true");
   button.setAttribute("aria-expanded", "false");
 
-
   button.textContent = accounts[activeIndex].initials || "ME";
-
 
   avatar.replaceWith(button);
 
-
   const panel = document.createElement("div");
-
 
   panel.id = "accountMenu";
   panel.className = "account-menu";
   panel.hidden = true;
 
-
   wrap.appendChild(panel);
-
 
   function paint() {
     const a = accounts[activeIndex] || accounts[0];
-
 
     button.textContent = a.initials ||
       (a.name || "ME")
@@ -4074,7 +3676,6 @@ function setupAccountMenu() {
         .join("")
         .slice(0, 2)
         .toUpperCase();
-
 
     if (safeAvatar(a.avatar)) {
       button.innerHTML = `<img class="av-img" src="${esc(safeAvatar(a.avatar))}" alt="" referrerpolicy="no-referrer">`;
@@ -4086,16 +3687,13 @@ function setupAccountMenu() {
           ${safeAvatar(a.avatar) ? `<img class="av-img" src="${esc(safeAvatar(a.avatar))}" alt="" referrerpolicy="no-referrer">` : esc(a.initials || "ME")}
         </div>
 
-
         <strong>${esc(a.name || "Silid-Aralan User")}</strong>
         <small>${esc(a.email || "")}</small>
-
 
         <span class="account-label">
           Currently using this account
         </span>
       </div>
-
 
       <div class="account-list">
         ${accounts.map((x, i) => `
@@ -4109,12 +3707,10 @@ function setupAccountMenu() {
               ${safeAvatar(x.avatar) ? `<img class="av-img" src="${esc(safeAvatar(x.avatar))}" alt="" referrerpolicy="no-referrer">` : esc(x.initials || (x.name || "ME").slice(0, 2).toUpperCase())}
             </span>
 
-
             <span>
               <b>${esc(x.name || "Silid-Aralan User")}</b>
               <small>${esc(x.email || "")}</small>
             </span>
-
 
             ${i === activeIndex
               ? '<span class="account-check">✓</span>'
@@ -4124,12 +3720,10 @@ function setupAccountMenu() {
         `).join("")}
       </div>
 
-
       <div class="account-actions">
         <button type="button" data-account-action="add">
           Switch account
         </button>
-
 
         <button type="button" data-account-action="signout">
           Sign out
@@ -4138,9 +3732,7 @@ function setupAccountMenu() {
     `;
   }
 
-
   paint();
-
 
   fetch("classroom_api.php?action=me", { credentials: "same-origin" })
     .then(r => r.json())
@@ -4161,13 +3753,10 @@ function setupAccountMenu() {
     })
     .catch(() => {});
 
-
   button.addEventListener("click", e => {
     e.stopPropagation();
 
-
     panel.hidden = !panel.hidden;
-
 
     button.setAttribute(
       "aria-expanded",
@@ -4175,15 +3764,12 @@ function setupAccountMenu() {
     );
   });
 
-
   panel.addEventListener("click", e => {
     const action = e.target.closest("[data-account-action]");
     const choice = e.target.closest("[data-account-switch]");
 
-
     if (choice) {
       activeIndex = Number(choice.dataset.accountSwitch);
-
 
       try {
         localStorage.setItem(
@@ -4192,13 +3778,10 @@ function setupAccountMenu() {
         );
       } catch (e) {}
 
-
       paint();
       panel.hidden = true;
 
-
       button.setAttribute("aria-expanded", "false");
-
 
     } else if (action?.dataset.accountAction === "add") {
       location.href = "signin.html";
@@ -4206,9 +3789,7 @@ function setupAccountMenu() {
     } else if (action?.dataset.accountAction === "signout") {
       panel.hidden = true;
 
-
       button.setAttribute("aria-expanded", "false");
-
 
       fetch("classroom_api.php?action=logout", {
         method: "POST",
@@ -4227,7 +3808,6 @@ function setupAccountMenu() {
     }
   });
 
-
   document.addEventListener("click", e => {
     if (!wrap.contains(e.target)) {
       panel.hidden = true;
@@ -4236,14 +3816,9 @@ function setupAccountMenu() {
   });
 }
 
-
-
-
-
 document.addEventListener("click", e => {
   const t = e.target.closest("button");
   const menu = $("#addMenu");
-
 
   if (!t || t.dataset.cwmenu === undefined) {
     const cw = $("#cwMenu");
@@ -4251,12 +3826,10 @@ document.addEventListener("click", e => {
     if (cw) cw.hidden = true;
   }
 
-
   if (!t || t.id !== "addBtn") {
     menu.hidden = true;
     $("#addBtn").setAttribute("aria-expanded", "false");
   }
-
 
   if (!t || (
     !t.dataset.kebab &&
@@ -4269,18 +3842,15 @@ document.addEventListener("click", e => {
     $("#cmenu").hidden = true;
   }
 
-
   if (!t || t.dataset.commentMenu === undefined) {
     document.querySelectorAll(".comment-menu").forEach(m => {
       m.hidden = true;
     });
 
-
     document.querySelectorAll("[data-comment-menu]").forEach(b => {
       b.setAttribute("aria-expanded", "false");
     });
   }
-
 
   if (!t || (t.dataset.commentPicker === undefined && t.dataset.postPicker === undefined)) {
     document.querySelectorAll(".comment-reaction-picker").forEach(p => {
@@ -4288,52 +3858,39 @@ document.addEventListener("click", e => {
     });
   }
 
-
   if (!t) return;
 
-
   const d = t.dataset;
-
 
   if (d.view || d.open) {
     clearSearch();
   }
 
-
-
-
   if (t.id === "menuBtn") {
     document.body.classList.toggle("nav-closed");
-
 
   } else if (t.id === "themeBtn") {
     setTheme(nextPlain().id);
     state.themeOpen = false;
 
-
     render();
-
 
   } else if (d.themetoggle !== undefined) {
     state.themeOpen = !state.themeOpen;
     render();
-
 
   } else if (d.theme) {
     setTheme(d.theme);
     state.themeOpen = false;
     render();
 
-
   } else if (t.id === "addBtn") {
     menu.hidden = !menu.hidden;
-
 
     t.setAttribute(
       "aria-expanded",
       String(!menu.hidden)
     );
-
 
   } else if (d.homerole) {
     state.homeRole = d.homerole;
@@ -4342,16 +3899,13 @@ document.addEventListener("click", e => {
 
     render();
 
-
   } else if (d.modal) {
     openModal(d.modal);
-
 
   } else if (d.rvgroup) {
     state.rvClosed[d.rvgroup] = !state.rvClosed[d.rvgroup];
 
     render();
-
 
   } else if (d.toggle) {
     const k = {
@@ -4363,12 +3917,9 @@ document.addEventListener("click", e => {
       clsn: "clsnOpen"
     }[d.toggle];
 
-
     state[k] = !state[k];
 
-
     render();
-
 
   } else if (d.cal) {
     const n = new Date(
@@ -4377,24 +3928,19 @@ document.addEventListener("click", e => {
       1
     );
 
-
     state.cal = {
       y: n.getFullYear(),
       m: n.getMonth()
     };
 
-
     render();
-
 
   } else if (d.archive || d.restore) {
     const id = +(d.archive || d.restore);
     const archived = !!d.archive;
 
-
     api("archive", { class_id: id, archived }).then(() => {
       const k = state.classes.find(c => c.id === id);
-
 
       if (k) {
         if (k.teacher === "You") {
@@ -4406,41 +3952,30 @@ document.addEventListener("click", e => {
         }
       }
 
-
       if (archived) {
         state.view = "home";
       }
 
-
       render();
     }).catch(fail);
-
-
-
 
   } else if (d.addclass) {
     openAddClassMenu(t);
 
-
   } else if (d.kebab) {
     openClassMenu(t);
-
 
   } else if (d.rvmenu) {
     openReviewMenu(t);
 
-
   } else if (d.cwmore) {
     openWorkMenu(t);
-
 
   } else if (d.winstr) {
     openInstructionsModal(+d.winstr);
 
-
   } else if (d.cwcollapse !== undefined) {
     document.querySelectorAll(".cw-main[open]").forEach(el => el.removeAttribute("open"));
-
 
   } else if (d.markreviewed) {
     const [cid, wid] = d.markreviewed.split(":").map(Number);
@@ -4456,28 +3991,21 @@ document.addEventListener("click", e => {
       render();
     }).catch(fail);
 
-
-
-
   } else if (d.postMenu !== undefined) {
     const article = t.closest("article");
-
 
     const postMenu = article &&
       article.querySelector(
         `[data-post-menu-content="${d.postMenu}"]`
       );
 
-
     if (postMenu) {
       const opening = postMenu.hidden;
-
 
       document.querySelectorAll("[data-post-menu-content]")
         .forEach(m => {
           m.hidden = true;
         });
-
 
       postMenu.hidden = !opening;
       t.setAttribute(
@@ -4486,57 +4014,43 @@ document.addEventListener("click", e => {
       );
     }
 
-
   } else if (d.deletePost !== undefined) {
     const c = current();
     const index = +d.deletePost;
     const post = c && c.posts[index];
 
-
     if (!post || post.who !== "You") return;
-
 
     if (confirm("Delete this post? This action cannot be undone.")) {
       api("delete_post", { post_id: post.id }).then(() => {
         const at = c.posts.indexOf(post);
 
-
         if (at !== -1) c.posts.splice(at, 1);
-
 
         render();
       }).catch(fail);
     }
 
-
-
-
   } else if (d.commentMenu !== undefined) {
     const postIndex = Number(d.commentMenu);
     const commentIndex = Number(d.commentIndex);
-
 
     const menuContent = document.querySelector(
       `[data-comment-menu-content="${postIndex}-${commentIndex}"]`
     );
 
-
     if (menuContent) {
       const opening = menuContent.hidden;
-
 
       document.querySelectorAll(".comment-menu").forEach(m => {
         m.hidden = true;
       });
 
-
       document.querySelectorAll("[data-comment-menu]").forEach(b => {
         b.setAttribute("aria-expanded", "false");
       });
 
-
       menuContent.hidden = !opening;
-
 
       t.setAttribute(
         "aria-expanded",
@@ -4544,106 +4058,77 @@ document.addEventListener("click", e => {
       );
     }
 
-
-
-
   } else if (d.editComment !== undefined) {
     const postIndex = Number(d.editComment);
     const commentIndex = Number(d.commentIndex);
 
-
     const post = current()?.posts[postIndex];
     const comment = post?.comments?.[commentIndex];
 
-
     if (!comment || comment.who !== "You") return;
-
 
     const updatedText = prompt(
       "Edit your comment:",
       comment.text
     );
 
-
     if (updatedText === null) return;
 
-
     const cleanedText = updatedText.trim();
-
 
     if (!cleanedText) {
       alert("Your comment cannot be empty.");
       return;
     }
 
-
     api("edit_comment", { comment_id: comment.id, text: cleanedText }).then(() => {
       comment.text = cleanedText;
       comment.edited = true;
 
-
       render();
     }).catch(fail);
-
-
-
 
   } else if (d.deleteComment !== undefined) {
     const postIndex = Number(d.deleteComment);
     const commentIndex = Number(d.commentIndex);
 
-
     const post = current()?.posts[postIndex];
     const comment = post?.comments?.[commentIndex];
 
-
     if (!comment || comment.who !== "You") return;
-
 
     if (confirm("Delete this comment? This action cannot be undone.")) {
       api("delete_comment", { comment_id: comment.id }).then(() => {
         const at = post.comments.indexOf(comment);
 
-
         if (at !== -1) post.comments.splice(at, 1);
-
 
         render();
       }).catch(fail);
     }
 
-
-
-
   } else if (d.commentSubmit !== undefined) {
     const postIndex = Number(d.commentSubmit);
     const post = current()?.posts[postIndex];
-
 
     const input = document.querySelector(
       `[data-comment-input="${postIndex}"]`
     );
 
-
     if (!post || !input) return;
 
-
     const text = input.value.trim();
-
 
     if (!text) {
       input.focus();
       return;
     }
 
-
     if (!Array.isArray(post.comments)) {
       post.comments = [];
     }
 
-
     t.disabled = true;
-
 
     api("create_comment", { post_id: post.id, text }).then(res => {
       post.comments.push(res.comment);
@@ -4653,30 +4138,24 @@ document.addEventListener("click", e => {
       fail(ex);
     });
 
-
   } else if (d.commentPicker !== undefined) {
     const postIndex = d.commentPicker;
     const commentIndex = d.commentIndex;
-
 
     const picker = document.querySelector(
       `[data-picker-content="${postIndex}-${commentIndex}"]`
     );
 
-
     if (picker) {
       const opening = picker.hidden;
-
 
       document.querySelectorAll(".comment-reaction-picker")
         .forEach(item => {
           item.hidden = true;
         });
 
-
       picker.hidden = !opening;
     }
-
 
   } else if (d.postPicker !== undefined) {
     const picker = document.querySelector(
@@ -4693,7 +4172,6 @@ document.addEventListener("click", e => {
 
       picker.hidden = !opening;
     }
-
 
   } else if (d.postReact !== undefined) {
     const post = current()?.posts[Number(d.postReact)];
@@ -4728,7 +4206,6 @@ document.addEventListener("click", e => {
       render();
     }).catch(fail);
 
-
   } else if (d.commentReact !== undefined) {
     const postIndex = Number(d.commentReact);
     const commentIndex = Number(d.commentIndex);
@@ -4736,26 +4213,21 @@ document.addEventListener("click", e => {
     const post = current()?.posts[postIndex];
     const comment = post?.comments?.[commentIndex];
 
-
     if (!comment || !MEET_REACTIONS.includes(emoji)) {
       return;
     }
-
 
     api("toggle_reaction", { comment_id: comment.id, emoji }).then(() => {
       if (!comment.reactions) {
         comment.reactions = {};
       }
 
-
       if (!Array.isArray(comment.reactions[emoji])) {
         comment.reactions[emoji] = [];
       }
 
-
       const users = comment.reactions[emoji];
       const existingIndex = users.indexOf("You");
-
 
       if (existingIndex !== -1) {
         users.splice(existingIndex, 1);
@@ -4763,33 +4235,24 @@ document.addEventListener("click", e => {
         users.push("You");
       }
 
-
       if (users.length === 0) {
         delete comment.reactions[emoji];
       }
 
-
       render();
     }).catch(fail);
 
-
-
-
   } else if (t.id === "postBtn") {
     const text = $("#postText").value.trim();
-
 
     if (!text) {
       $("#postText").focus();
       return;
     }
 
-
     const cls = current();
 
-
     t.disabled = true;
-
 
     api("create_post", { class_id: cls.id, text }).then(res => {
       cls.posts.unshift(res.post);
@@ -4799,25 +4262,18 @@ document.addEventListener("click", e => {
       fail(ex);
     });
 
-
-
-
   } else if (t.id === "addWork") {
     const title = $("#wTitle").value.trim();
     const due = $("#wDue").value;
-
 
     if (!title) {
       $("#wTitle").focus();
       return;
     }
 
-
     const cls = current();
 
-
     t.disabled = true;
-
 
     api("create_work", {
       class_id: cls.id,
@@ -4831,35 +4287,28 @@ document.addEventListener("click", e => {
       fail(ex);
     });
 
-
   } else if (d.addtopic !== undefined) {
     const form = t.closest("form");
     const inp = form.elements.newtopic;
     const name = inp.value.trim();
     const cls = current();
 
-
     if (!name) {
       inp.focus();
       return;
     }
 
-
     t.disabled = true;
-
 
     api("create_topic", { class_id: cls.id, name }).then(res => {
       cls.topics = cls.topics || [];
       cls.topics.push(res.topic);
 
-
       const sel = form.elements.topic;
       const opt = new Option(res.topic.name, res.topic.id);
 
-
       sel.insertBefore(opt, sel.querySelector('option[value="__new"]'));
       sel.value = String(res.topic.id);
-
 
       inp.value = "";
       form.querySelector(".cw-newtopic").hidden = true;
@@ -4869,19 +4318,16 @@ document.addEventListener("click", e => {
       fail(ex);
     });
 
-
   } else if (d.cwmenu !== undefined) {
     const m = $("#cwMenu");
 
     m.hidden = !m.hidden;
     t.setAttribute("aria-expanded", String(!m.hidden));
 
-
   } else if (d.cwnew) {
     if (d.cwnew === "reuse") openReuseModal();
     else if (d.cwnew === "topic") openTopicModal();
     else openWorkModal(d.cwnew);
-
 
   } else if (d.reuse) {
     const [kid, wid, kind] = d.reuse.split(":");
@@ -4890,11 +4336,9 @@ document.addEventListener("click", e => {
 
     if (w) openWorkModal(kind, w);
 
-
   } else if (d.deltopic) {
     const cls = current();
     const tp = (cls.topics || []).find(x => x.id === +d.deltopic);
-
 
     if (tp && confirm(`Delete the topic "${tp.name}"? Its classwork stays in the class.`)) {
       api("delete_topic", { id: tp.id }).then(() => {
@@ -4906,12 +4350,10 @@ document.addEventListener("click", e => {
       }).catch(fail);
     }
 
-
   } else if (d.delwork) {
     const cls = current();
     const all = [...cls.work, ...(cls.materials || [])];
     const w = all.find(x => x.id === +d.delwork);
-
 
     if (w && confirm(`Delete "${w.title}"? Students will no longer see it.`)) {
       api("delete_work", { id: w.id }).then(() => {
@@ -4920,7 +4362,6 @@ document.addEventListener("click", e => {
         render();
       }).catch(fail);
     }
-
 
   } else if (t.hasAttribute("data-work-attach")) {
     closeWorkLinkRow();
@@ -4959,54 +4400,40 @@ document.addEventListener("click", e => {
   } else if (t.hasAttribute("data-close")) {
     $("#modal").close();
 
-
   } else if (d.cm) {
     classAction(d.cm, +d.id);
-
 
   } else if (d.unhide) {
     const id = +d.unhide;
 
-
     api("set_hidden", { class_id: id, hidden: false }).then(() => {
       const k = state.classes.find(c => c.id === id);
 
-
       if (k) k.hidden = false;
-
 
       render();
     }).catch(fail);
-
 
   } else if (d.pin) {
     const id = +d.pin;
     const c = state.classes.find(x => x.id === id);
     const pinned = !c.pinned;
 
-
     api("set_pin", { class_id: id, pinned }).then(() => {
       c.pinned = pinned;
 
-
       render();
-
 
       const again = document.querySelector(
         `[data-pin="${id}"]`
       );
 
-
       if (again) again.focus();
     }).catch(fail);
-
-
-
 
   } else if (d.rtab) {
     state.reviewTab = d.rtab;
     render();
-
 
   } else if (d.wopen) {
     const [k, w] = d.wopen.split(":");
@@ -5014,23 +4441,18 @@ document.addEventListener("click", e => {
     state.ws = null;
     navigateTo("workdetail", +k, w);
 
-
   } else if (d.wback !== undefined) {
     navigateTo("review");
-
 
   } else if (d.wtab) {
     if (state.ws) state.ws.tab = d.wtab;
     render();
 
-
   } else if (d.wreturn !== undefined) {
     returnSelectedWork(t);
 
-
   } else if (d.view) {
     navigateTo(d.view);
-
 
   } else if (d.open) {
     navigateTo(
@@ -5038,7 +4460,6 @@ document.addEventListener("click", e => {
       +d.open,
       d.tab || "stream"
     );
-
 
   } else if (d.tab) {
     navigateTo(
@@ -5048,19 +4469,13 @@ document.addEventListener("click", e => {
     );
   }
 
-
   if (innerWidth <= 800 && (d.view || d.open)) {
     document.body.classList.add("nav-closed");
   }
 });
 
-
-
-
-
 document.addEventListener("change", e => {
   const t = e.target;
-
 
   if (t.id === "workFilesInput") {
     const picked = [...(t.files || [])];
@@ -5090,7 +4505,6 @@ document.addEventListener("change", e => {
     return;
   }
 
-
   if (t.name === "topic" && t.form) {
     const row = t.form.querySelector(".cw-newtopic");
 
@@ -5102,13 +4516,11 @@ document.addEventListener("change", e => {
     return;
   }
 
-
   if (t.id === "reviewClass") {
     state.reviewClass = t.value;
     render();
     return;
   }
-
 
   if (t.dataset.pref || t.dataset.ncls) {
     if (t.dataset.pref) {
@@ -5117,22 +4529,17 @@ document.addEventListener("change", e => {
       state.prefs.cls[t.dataset.ncls] = t.checked;
     }
 
-
     savePrefs();
-
 
     if (t.dataset.pref === "email") {
       render();
       $('[data-pref="email"]').focus();
     }
 
-
     return;
   }
 
-
   if (t.dataset.done === undefined) return;
-
 
   const cls = state.classes.find(
     c => c.id === +t.dataset.cid
@@ -5149,10 +4556,6 @@ document.addEventListener("change", e => {
     .then(res => { work.done = res.done; render(); })
     .catch(ex => { render(); fail(ex); });
 });
-
-
-
-
 
 document.addEventListener("submit", async e => {
   const f = e.target;
@@ -5277,7 +4680,6 @@ document.addEventListener("submit", async e => {
   }
 });
 
-
 document.addEventListener("input", e => {
   const f = e.target.closest ? e.target.closest("#mf.cc-form") : null;
 
@@ -5288,32 +4690,24 @@ document.addEventListener("input", e => {
   if (go) go.disabled = !f.elements.a.value.trim();
 });
 
-
-
-
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-
 
   $("#addMenu").hidden = true;
   $("#cmenu").hidden = true;
   if ($("#cwMenu")) $("#cwMenu").hidden = true;
 
-
   document.querySelectorAll(".comment-menu").forEach(m => {
     m.hidden = true;
   });
-
 
   document.querySelectorAll(".comment-reaction-picker").forEach(p => {
     p.hidden = true;
   });
 
-
   document.querySelectorAll("[data-comment-menu]").forEach(b => {
     b.setAttribute("aria-expanded", "false");
   });
-
 
   if (e.target.id === "q" && state.q) {
     clearSearch();
@@ -5321,23 +4715,14 @@ document.addEventListener("keydown", e => {
   }
 });
 
-
-
-
-
 $("#q").addEventListener("input", e => {
   state.q = e.target.value.trim().toLowerCase();
   render();
 });
 
-
-
-
-
 if (innerWidth <= 800) {
   document.body.classList.add("nav-closed");
 }
-
 
 setTheme(currentTheme(), false);
 
@@ -5347,44 +4732,30 @@ onThemeSynced = () => {
   if (state.loaded) render();
 };
 
-
 render();
 setupAccountMenu();
 
-
-
-
-
 (function () {
-
 
   const root = document.documentElement;
   const box = $("#intro");
 
-
   if (!root.classList.contains("has-intro")) return;
-
 
   root.classList.remove("has-intro");
 
-
   let done = false;
-
 
   const end = () => {
     if (done) return;
 
-
     done = true;
-
 
     try {
       sessionStorage.setItem("silid-intro", "1");
     } catch (e) {}
 
-
     box.classList.add("out");
-
 
     setTimeout(() => {
       root.classList.remove("has-intro");
@@ -5392,32 +4763,24 @@ setupAccountMenu();
     }, 500);
   };
 
-
   window.silidPlayIntro = function (name) {
     try { sessionStorage.setItem("silid-intro", "1"); } catch (e) {}
     if (!box.isConnected) return;
 
-
     $("#hello").textContent = name ? "Welcome, " + name : "Welcome";
     root.classList.add("has-intro");
 
-
     $("#skipIntro").addEventListener("click", end);
-
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") end();
     });
 
-
     setTimeout(end, 2600);
-
 
     $("#skipIntro").focus();
   };
 })();
-
-
 
 (function () {
   const STATUS = {
@@ -5725,8 +5088,6 @@ setupAccountMenu();
   render();
 })();
 
-
-
 (function () {
   const gate = document.getElementById("gate");
 
@@ -5771,15 +5132,11 @@ setupAccountMenu();
     });
 })();
 
-
-
 refresh();
 
 window.addEventListener("pageshow", e => {
   if (e.persisted) refresh();
 });
-
-
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button");
@@ -5997,19 +5354,12 @@ document.addEventListener("paste", e => {
   document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text"));
 });
 
-
 }
-
-
-
-
 
 function startAuthPage() {
   const emailForm = document.getElementById("emailForm");
 
   if (!emailForm) return;
-
-
 
   const codeForm = document.getElementById("codeForm");
   const emailStep = document.getElementById("emailStep");
@@ -6023,8 +5373,6 @@ function startAuthPage() {
   let email = "";
   let fullName = "";
   let timer = null;
-
-
 
   const paintTheme = () => {
     const next = nextPlain();
@@ -6043,8 +5391,6 @@ function startAuthPage() {
     applyTheme(nextPlain().id, false);
     paintTheme();
   });
-
-
 
   const setErr = (form, msg) => {
     form.querySelector(".err").textContent = msg || "";
@@ -6092,8 +5438,6 @@ function startAuthPage() {
     cooldown(res.resend || 60);
     return res;
   }
-
-
 
   const views = {
     loading: document.getElementById("loadingView"),
@@ -6153,8 +5497,6 @@ function startAuthPage() {
     });
   }
 
-
-
   emailForm.addEventListener("submit", async e => {
     e.preventDefault();
     setErr(emailForm, "");
@@ -6189,8 +5531,6 @@ function startAuthPage() {
 
     busy(emailForm, false);
   });
-
-
 
   codeForm.elements.code.addEventListener("input", e => {
     e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
@@ -6242,17 +5582,11 @@ function startAuthPage() {
   });
 }
 
-
-
-
-
 if (document.getElementById("main")) {
   startApp();
 } else {
   document.addEventListener("DOMContentLoaded", startAuthPage);
 }
-
-
 
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target && e.target.id === "annLinkInput") {
@@ -6365,151 +5699,4 @@ document.addEventListener("keydown", e => {
       }));
     }
   }, true);
-})();
-
-;
-(() => {
-  const EVERY = 60000;
-  let lastJson = "", running = false;
-
-  const bell = document.createElement("button");
-  bell.type = "button";
-  bell.className = "icon";
-  bell.style.position = "relative";
-  bell.innerHTML = '&#128276;<b hidden style="position:absolute;top:0;right:0;min-width:16px;border-radius:8px;background:var(--danger);color:#fff;font-size:11px"></b>';
-  bell.setAttribute("aria-label", "Notifications");
-  const panel = document.createElement("div");
-  panel.hidden = true;
-  panel.style.cssText = "position:fixed;top:64px;right:8px;z-index:50;width:min(92vw,340px);max-height:70vh;overflow:auto;padding:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)";
-  const spacer = document.querySelector("header.top .spacer");
-  if (!spacer) return;
-  spacer.after(bell);
-  document.body.append(panel);
-
-  const key = () => "silid_notif_" + (state.user && (state.user.id || state.user.email));
-  const load = () => {
-    try { return JSON.parse(localStorage.getItem(key())); } catch (e) { return null; }
-  };
-  const save = s => {
-    try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) {   }
-  };
-
-  function events(c) {
-    const out = [];
-    const add = (id, pref, text) => out.push({ id, pref, text, cid: c.id });
-    const teaching = c.teacher === "You";
-    for (const p of c.posts || []) {
-      if (p.who !== "You") add("p" + p.id, "t_posts", `${p.who} posted in ${c.name}`);
-      else for (const m of p.comments || []) {
-        if (m.who !== "You") add("c" + m.id, "c_posts", `${m.who} replied to your post in ${c.name}`);
-      }
-    }
-    if (!teaching) {
-      for (const w of [...(c.work || []), ...(c.materials || [])]) {
-        add("w" + w.id, "t_posts", `New in ${c.name}: ${w.title}`);
-        if (w.submissionStatus === "returned") add("r" + w.id, "t_grades", `Returned: ${w.title}`);
-        const left = w.due ? new Date(w.due) - Date.now() : -1;
-        if (!w.done && left > 0 && left < 86400000) add("d" + w.id, "t_due", `Due within 24 hours: ${w.title}`);
-      }
-    }
-    return out;
-  }
-
-  function check(classes, prefs) {
-    const old = load();
-    const s = old || { seen: [], classes: [], list: [], unread: 0 };
-    const seen = new Set(s.seen);
-    const fresh = [];
-    for (const c of classes) {
-      const known = old && s.classes.includes(c.id);
-      for (const ev of events(c)) {
-        if (seen.has(ev.id)) continue;
-        seen.add(ev.id);
-        if (known && prefs[ev.pref] !== false && (prefs.cls || {})[c.id] !== false) fresh.push(ev);
-      }
-    }
-    s.seen = [...seen].slice(-2000);
-    s.classes = classes.map(c => c.id);
-    s.list = [...fresh, ...s.list].slice(0, 30);
-    s.unread += fresh.length;
-    save(s);
-    badge(s);
-    if (fresh.length && document.hidden && window.Notification && Notification.permission === "granted") {
-      try {
-        new Notification("Silid-Aralan", { body: fresh.length > 1 ? `${fresh.length} new updates` : fresh[0].text });
-      } catch (e) {   }
-    }
-  }
-
-  function badge(s) {
-    const b = bell.querySelector("b");
-    b.textContent = Math.min(s.unread, 99);
-    b.hidden = !s.unread;
-  }
-
-  function busy() {
-    const a = document.activeElement;
-    if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return true;
-    const open = document.querySelectorAll('dialog[open], [role="dialog"], [role="menu"], [data-post-menu-content]');
-    if ([...open].some(el => el.getClientRects().length)) return true;
-    return [...document.querySelectorAll("#main textarea, #main input, #main [contenteditable=true]")].some(el =>
-      el.type === "file" ? el.files.length :
-      el.isContentEditable ? el.textContent.trim() :
-      !/^(checkbox|radio|button|submit)$/.test(el.type) && el.value !== el.defaultValue);
-  }
-
-  async function poll() {
-    if (running || !state.loaded || !state.user) return;
-    running = true;
-    try {
-      const d = await api("bootstrap");
-      const classes = d.classes || [];
-      check(classes, Object.assign({}, PREF_DEFAULTS, d.prefs));
-      const json = JSON.stringify(classes);
-      if (json !== lastJson && !document.hidden && !busy()) {
-        lastJson = json;
-        state.classes = classes;
-        if (state.view === "class" && !current()) { state.view = "home"; state.id = null; }
-        const y = scrollY;
-        render();
-        scrollTo(0, y);
-      }
-    } catch (e) {
-    } finally {
-      running = false;
-    }
-  }
-
-  bell.onclick = () => {
-    panel.hidden = !panel.hidden;
-    if (panel.hidden) return;
-    if (window.Notification && Notification.permission === "default") Notification.requestPermission();
-    const s = load() || { list: [], unread: 0 };
-    panel.textContent = s.list.length ? "" : "No notifications yet.";
-    for (const ev of s.list) {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.textContent = ev.text;
-      row.style.cssText = "display:block;width:100%;padding:10px;border:0;border-radius:8px;background:none;color:inherit;text-align:left;font:inherit";
-      row.onclick = () => {
-        panel.hidden = true;
-        if (!state.classes.some(c => c.id === ev.cid)) return;
-        state.q = "";
-        state.view = "class";
-        state.id = ev.cid;
-        render();
-      };
-      panel.append(row);
-    }
-    s.unread = 0;
-    if (state.user) save(s);
-    badge(s);
-  };
-
-  document.addEventListener("click", e => {
-    if (!panel.contains(e.target) && !bell.contains(e.target)) panel.hidden = true;
-  });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
-  setTimeout(poll, 3000);
-  setInterval(poll, EVERY);
 })();

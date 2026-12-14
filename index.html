@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Silid-Aralan</title>
+
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <script>        try {
+            var t = localStorage.getItem("silid-theme") || "light";
+
+            document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+
+<script>    try {
+        if (!sessionStorage.getItem("silid-intro")) document.documentElement.classList.add("has-intro");
+    } catch (e) {}
+</script>
+
+    <link rel="stylesheet" href="styles.css?v=20261217">
+</head>
+
+<body>
+
+    <div class="intro" id="intro" role="dialog" aria-label="Welcome">
+
+        <img src="logo.png" alt="" width="148" height="128">
+
+        <p class="hello" id="hello">
+            Welcome back, user
+        </p>
+
+        <button class="ghost" id="skipIntro">
+            Skip
+        </button>
+
+    </div>
+
+
+    <header class="top">
+
+        <button class="icon" id="menuBtn" aria-label="Show or hide menu">
+            &#9776;
+        </button>
+
+        <button class="brand" data-view="home" aria-label="Silid-Aralan home">
+
+            <img src="logo.png" alt="" width="37" height="32">
+
+            <span class="bt">
+                Silid-Aralan
+            </span>
+
+        </button>
+
+        <div class="spacer"></div>
+
+        <input
+            class="search"
+            id="q"
+            type="search"
+            placeholder="Search"
+            aria-label="Search classes, classwork and posts"
+            autocomplete="off"
+        >
+
+        <button class="icon" id="themeBtn" aria-label="Switch to dark mode"></button>
+
+        <div class="menu-wrap">
+
+            <button
+                class="icon"
+                id="addBtn"
+                aria-label="Join or create class"
+                aria-expanded="false"
+            >
+                +
+            </button>
+
+            <div class="menu" id="addMenu" hidden>
+
+                <button data-modal="join">
+                    Join class
+                </button>
+
+                <button data-modal="create">
+                    Create class
+                </button>
+
+            </div>
+
+        </div>
+
+        <button class="icon" id="roleBtn" aria-label="Switch account"></button>
+
+        <div class="avatar" title="Your account">
+            ME
+        </div>
+
+    </header>
+
+
+    <div class="shell">
+
+        <nav class="side" id="side" aria-label="Main"></nav>
+
+        <main id="main"></main>
+
+    </div>
+
+
+    <div class="menu cmenu" id="cmenu" role="menu" hidden></div>
+
+
+    <dialog id="modal"></dialog>
+
+
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+
+        <div class="auth-card">
+
+            <div class="auth-top">
+                <img src="logo.png" alt="" width="97" height="84">
+                <p class="auth-wordmark" id="gateTitle">Silid-Aralan</p>
+                <p class="auth-tag">
+                    Helping teachers and students share classes, classwork and updates in one place.
+                </p>
+            </div>
+
+            <div class="auth-bottom">
+
+                <p class="gate-lead">Sign in to see your classes.</p>
+
+                <div class="gate-actions">
+                    <a class="primary" id="gateSignIn" href="signin.html">Sign in</a>
+                    <a class="ghost" href="signup.html">Create account</a>
+                </div>
+
+                <p class="auth-fine">
+                    By continuing, your name and email will be visible to the people in your classes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js?v=20261217"></script>
+
+</body>
+</html>

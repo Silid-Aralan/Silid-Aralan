@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sign in - Silid-Aralan</title>
+
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="styles.css?v=20261217">
+
+    <script src="app.js?v=20261217"></script>
+</head>
+
+<body>
+
+    <button class="icon auth-theme" id="themeBtn" type="button" aria-label="Switch theme"></button>
+
+    <main class="auth-page">
+
+        <div class="auth-card">
+
+            <div class="auth-top">
+                <img src="logo.png" alt="" width="97" height="84">
+                <p class="auth-wordmark">Silid-Aralan</p>
+                <p class="auth-tag">
+                    Helping teachers and students share classes, classwork and updates in one place.
+                </p>
+            </div>
+
+            <div class="auth-bottom" id="loadingView">
+                <p class="hint" style="text-align:center;margin:0">Loading...</p>
+            </div>
+
+            <div class="auth-bottom" id="accountView" hidden>
+
+                <div class="acct">
+                    <div class="acct-avatar" id="acctAvatar"></div>
+
+                    <div class="acct-info">
+                        <strong id="acctName"></strong>
+                        <span id="acctEmail"></span>
+                    </div>
+
+                    <button class="link-btn" id="switchBtn" type="button">Switch account</button>
+                </div>
+
+                <div class="acct-go">
+                    <button class="primary" id="continueBtn" type="button">Continue</button>
+                </div>
+
+                <p class="auth-fine">
+                    By continuing, your name and email will be visible to the people in your classes.
+                </p>
+
+            </div>
+
+            <div class="auth-bottom" id="formView" hidden>
+
+                <div id="emailStep">
+
+                    <h1>Sign in</h1>
+                    <p class="hint auth-center">Enter your email and we will send you a code.</p>
+
+                    <form id="emailForm" novalidate>
+
+                        <label>
+                            Email
+                            <input name="email" type="email" autocomplete="email" required>
+                        </label>
+
+                        <p class="err" role="alert" aria-live="polite"></p>
+
+                        <button class="primary" type="submit">Send code</button>
+
+                    </form>
+
+                    <p class="auth-alt">
+                        New here? <a href="signup.html">Create an account</a>
+                    </p>
+
+                    <p class="auth-fine">
+                        We never ask for a password.
+                    </p>
+
+                </div>
+
+                <div id="codeStep" hidden>
+
+                    <h1>Check your email</h1>
+                    <p class="hint auth-center">
+                        We sent a 6-digit code to <strong id="sentTo"></strong>.
+                    </p>
+
+                    <form id="codeForm" novalidate>
+
+                        <label>
+                            Verification code
+                            <input
+                                class="code-input"
+                                name="code"
+                                type="text"
+                                inputmode="numeric"
+                                pattern="[0-9]*"
+                                maxlength="6"
+                                autocomplete="one-time-code"
+                                placeholder="000000"
+                                required
+                            >
+                        </label>
+
+                        <p class="err" role="alert" aria-live="polite"></p>
+
+                        <button class="primary" type="submit">Verify</button>
+
+                    </form>
+
+                    <div class="auth-links">
+                        <button class="link-btn" id="resendBtn" type="button" disabled>Resend code</button>
+                        <button class="link-btn" id="changeBtn" type="button">Use a different email</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
